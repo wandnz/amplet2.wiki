@@ -36,4 +36,4 @@ Install the amplet2 client itself from the official repositories. If you have a 
     $ sudo apt-get update
     $ sudo apt-get install amplet2-client
 
-The client will need SSL certificates and configuration before it will run - it currently has no tests scheduled and does not know how/where to report results. 
+The client will need [SSL certificates](https://github.com/wanduow/amplet2/wiki/Amplet2-Client-SSL-Configuration) and [configuration](https://github.com/wanduow/amplet2/wiki/Configuring-the-Amplet2-Client) before it will run. It also has no [tests scheduled](https://github.com/wanduow/amplet2/wiki/Writing-a-Test-Schedule) to be performed.
