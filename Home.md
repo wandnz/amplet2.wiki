@@ -1,0 +1,9 @@
+##amplet2 documentation
+
+amplet2 is the client portion of the AMP active measurement system, responsible for performing and reporting the measurements.
+
+* Installing the amplet2 client
+* Configuring the amplet2 client
+* Writing a test schedule
+
+For more information on amplet2 please email contact@wand.net.nz
