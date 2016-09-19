@@ -2,7 +2,7 @@
 
 amplet2 is the client portion of the AMP active measurement system, responsible for performing and reporting the measurements.
 
-* Installing the amplet2 client
+* [Installing the amplet2 client](https://github.com/wanduow/amplet2/wiki/Installing-the-Amplet2-Client)
 * Configuring the amplet2 client
 * Writing a test schedule
 
