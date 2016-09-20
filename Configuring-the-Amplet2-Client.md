@@ -5,7 +5,7 @@ A specific configuration file can be given using the the `-c` or `--config` comm
 
     # amplet2 --config /etc/amplet2/clients/default.conf
 
-A sample configuration file is shipped with the client and installed in `/etc/amplet2/clients/client.example`. There is also a short example configuration file at the end of this page.
+A sample configuration file is shipped with the client and installed in `/etc/amplet2/clients/client.example`. There is also a short [[example configuration file|Configuring-the-Amplet2-Client#example-configuration-file]] at the end of this page.
 
 
 ### Core Options
@@ -83,25 +83,25 @@ Override the default nameservers in `/etc/resolv.conf` and use these ones instea
 [libconfuse list](http://www.nongnu.org/confuse/tutorial-html/ar01s03.html) of addresses can be specified. If you give more than 3, only the first 3 valid addresses will be used.
 
 #### collector
-*Type: collector subsection
+* Type: [[collector|Configuring-the-Amplet2-Client#collector-options]] subsection
 * Required: yes
 
-Information about where and how results should be reported. See the collector subsection for more information.
+Information about where and how results should be reported. See the [[collector|Configuring-the-Amplet2-Client#collector-options]] subsection for more information.
 
 
 ####control
-* Type: control subsection
+* Type: [[control|Configuring-the-Amplet2-Client#control-options]] subsection
 * Required: no
 
-Information about how the control interface should be managed. See the control subsection for more information.
+Information about how the control interface should be managed. See the [[control|Configuring-the-Amplet2-Client#control-options]] subsection for more information.
 
 
 ####remotesched
-* Type: remote schedule subsection
+* Type: [[remote schedule|Configuring-the-Amplet2-Client#remote-schedule-options]] subsection
 * Required: no
 
 Information about how the fetching of schedule information from a remote server
-should be managed. See the remote schedule subsection for more information.
+should be managed. See the [[remote schedule|Configuring-the-Amplet2-Client#remote-schedule-options]] subsection for more information.
 
 
 ### Collector Options
@@ -203,14 +203,14 @@ Should results be reported to the central collector using an SSL connection?
 The path of the SSL CA certificate for the central collector. This is used
 both when reporting results using an SSL connection and for establishing
 control connections with other clients. See more information about the client
-SSL configuration.
+[[SSL configuration|Amplet2-Client-SSL-Configuration]].
 
 
 #### cert
 
 * Type: string
 * Required: no
-* Default: `/etc/amplet2/keys/<ampname>/&lt;collector&gt;.pem`
+* Default: `/etc/amplet2/keys/<ampname>/<collector>.pem`
 
 
 The path of the SSL certificate for the AMP client. If the certificate is not
@@ -218,7 +218,7 @@ specified and one has not already been fetched then the client will ask the
 collector to sign one and send it back. This is used
 both when reporting results using an SSL connection and for establishing
 control connections with other clients. See more information about the client
-<a href="client-ssl.html">SSL configuration</a>.
+[[SSL configuration|Amplet2-Client-SSL-Configuration]].
 
 
 #### key
@@ -229,7 +229,8 @@ control connections with other clients. See more information about the client
 The path of the SSL private key for the AMP client. If the key is not specified
 and one has not already been generated then it will be created. This is used
 both when reporting results using an SSL connection and for establishing
-control connections with other clients. See more information about the client SSL configuration.
+control connections with other clients. See more information about the client
+[[SSL configuration|Amplet2-Client-SSL-Configuration]].
 
 
 #### waitforcert
@@ -241,7 +242,7 @@ Should the AMP client wait to receive a signed certificate from the collector?
 If set to `false` and no certificate is available then the client
 will exit. Otherwise the public key will be sent to the collector and the client
 will wait for a signed certificate to be returned. See more information about
-the client SSL configuration.
+the client [[SSL configuration|Amplet2-Client-SSL-Configuration]].
 
 
 
