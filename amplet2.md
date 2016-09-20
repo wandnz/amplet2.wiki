@@ -79,7 +79,7 @@ Default client schedule directory.
 SEE ALSO
 --------
 
-**[[amp-remote|amp-remote]]**(8),
+**[[amplet2-remote|amplet2-remote]]**(8),
 **[[amp-icmp|amp-icmp]]**(8),
 **[[amp-trace|amp-trace]]**(8),
 **[[amp-dns|amp-dns]]**(8),
