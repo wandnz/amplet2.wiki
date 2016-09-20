@@ -26,7 +26,7 @@ the schedule).
 
 A sample schedule file is shipped with the client and installed in
 `/etc/amplet2/schedules/schedule.example`. There are also some
-short example schedule snippets at the end of this page.
+short [[example schedule|Writing-a-Test-Schedule#schedule-examples]] snippets at the end of this page.
 
 
 ###Schedule File Format
