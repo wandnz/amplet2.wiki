@@ -9,8 +9,8 @@ amp-dns - AMP standalone DNS lookup test
 SYNOPSIS
 --------
 
-**amp-dns** \[**-hnrsx**\] \[**-p** *milliseconds*\] \[**-t** *type*\]
-\[**-c** *class*\] \[**-z** *size*\] \[**-I** *iface*\] \[**-4**
+**amp-dns** \[**-hnrsx**\] \[**-p** *milliseconds*\] \[**-c** *class*\]
+\[**-t** *type*\] \[**-z** *size*\] \[**-I** *iface*\] \[**-4**
 *address*\] \[**-6** *address*\] \[**-Z** *microseconds*\] **-q**
 *query* -- *destination1* \[*destination2* *...*\]
 
