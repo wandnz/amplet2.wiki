@@ -74,6 +74,11 @@ Number of packets to send in the stream. The default is 11.
 Perform the actual throughput test using port *port*. The default is
 8816.
 
+**-Q, --dscp** *`codepoint`*
+IP differentiated services codepoint to set. This should be a string
+representing a 6-bit value in binary, octal, decimal or hexadecimal, or the
+short name of a predefined, commonly used codepoint. The default is 0.
+
 **-r, --rtt-samples** *`N`*
 Reflect every *N*th probe packet to provide an estimate of the round
 trip time. At large packet volumes or with low delay between packets,
