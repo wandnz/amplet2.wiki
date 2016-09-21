@@ -9,7 +9,7 @@ SYNOPSIS
 **amp-http** **\[-cdhkpvx\]** \[**-m** *max\_con*\] \[**-o** *max\_persistent_con*\]
 \[**-r** *max\_pipeline*\] \[**-s** *max\_con\_per\_server*\] \[**-S** *sslversion*\]
 \[**-z** *pipe\_size*\] \[**-I** *iface*\] \[**-4** *address*\]
-\[**-6** *address*\] **-u** *url*
+\[**-6** *address*\] \[**-Q** *codepoint*\] **-u** *url*
 
 DESCRIPTION
 -----------
@@ -49,6 +49,11 @@ The default is 2.
 
 **-p, --pipeline**
 Enable pipelining. The default is disabled.
+
+**-Q, --dscp** *`codepoint`*
+IP differentiated services codepoint to set. This should be a string
+representing a 6-bit value in binary, octal, decimal or hexadecimal, or the
+short name of a predefined, commonly used codepoint. The default is 0.
 
 **-r, --max-pipelined-requests** *`count`*
 Set the maximum number of pipelined requests to *count*. The default is
