@@ -26,8 +26,10 @@ OPTIONS
 -------
 
 **-a, --asn**
-Lookup AS numbers for all addresses using
-<http://www.team-cymru.org/IP-ASN-mapping.html>
+Lookup AS numbers for all addresses using <http://www.team-cymru.org/IP-ASN-mapping.html>.
+Please be respectful of the demands that this places on their infrastructure
+and use their service appropriately. Any large deployments that will use
+this test option should contact Team Cymru directly.
 
 **-b, --noip**
 Don't report IP addresses for each hop in the path.
