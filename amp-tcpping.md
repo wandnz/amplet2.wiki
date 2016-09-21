@@ -8,7 +8,7 @@ SYNOPSIS
 
 **amp-tcpping** \[**-hrx**\] \[**-P** *portnumber*\] \[**-p** *milliseconds*\]
 \[**-s** *packetsize*\] \[**-I** *iface*\] \[**-4** *address*\]
-\[**-6** *address*\] \[**-Z** *microseconds*\] -- *destination1* \[*destination2* *...*\]
+\[**-6** *address*\] \[**-Q** *codepoint*\] \[**-Z** *microseconds*\] -- *destination1* \[*destination2* *...*\]
 
 DESCRIPTION
 -----------
@@ -40,6 +40,11 @@ number is 80 (i.e. the www port).
 **-p, --perturbate** *`milliseconds`*
 Delay the test by a random number of milliseconds, up to a maximum of
 *milliseconds*. The default is to not perturbate tests (no delay).
+
+**-Q, --dscp** *`codepoint`*
+IP differentiated services codepoint to set. This should be a string
+representing a 6-bit value in binary, octal, decimal or hexadecimal, or the
+short name of a predefined, commonly used codepoint. The default is 0.
 
 **-r, --random**
 Use a random packet size for each test.
