@@ -142,8 +142,7 @@ be discarded.
 
 #### address
 * Type: string
-* Required: no
-* Default: `localhost`
+* Required: yes
 
 The central collector to which data should be reported. Results will either be
 reported directly to this address, or sent to a local broker which will then
