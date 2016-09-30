@@ -209,7 +209,7 @@ control connections with other clients. See more information about the client
 
 * Type: string
 * Required: no
-* Default: `/etc/amplet2/keys/<ampname>/<collector>.pem`
+* Default: `/etc/amplet2/keys/<ampname>/<collector>.cert`
 
 
 The path of the SSL certificate for the AMP client. If the certificate is not
