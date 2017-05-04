@@ -75,7 +75,7 @@ with slower upload speeds. For example, we are currently using 2000us for ADSL
 connected hosts. Some tests such as the throughput test will ignore this value.
 
 
-####nameservers
+#### nameservers
 * Type: string
 * Required: no
 
@@ -89,14 +89,14 @@ Override the default nameservers in `/etc/resolv.conf` and use these ones instea
 Information about where and how results should be reported. See the [[collector|Configuring-the-Amplet2-Client#collector-options]] subsection for more information.
 
 
-####control
+#### control
 * Type: [[control|Configuring-the-Amplet2-Client#control-options]] subsection
 * Required: no
 
 Information about how the control interface should be managed. See the [[control|Configuring-the-Amplet2-Client#control-options]] subsection for more information.
 
 
-####remotesched
+#### remotesched
 * Type: [[remote schedule|Configuring-the-Amplet2-Client#remote-schedule-options]] subsection
 * Required: no
 
@@ -206,7 +206,6 @@ control connections with other clients. See more information about the client
 
 
 #### cert
-
 * Type: string
 * Required: no
 * Default: `/etc/amplet2/keys/<ampname>/<collector>.cert`
