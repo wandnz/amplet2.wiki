@@ -1,4 +1,4 @@
-##amplet2 documentation
+## amplet2 documentation
 
 amplet2 is the client portion of the AMP active measurement system, responsible for performing and reporting the measurements.
 
@@ -7,7 +7,7 @@ amplet2 is the client portion of the AMP active measurement system, responsible 
 * [[Writing a test schedule | Writing-a-Test-Schedule]]
 * [[Using raw amplet2 data | Using-Raw-Amplet2-Data]]
 
-###Manual Pages
+### Manual Pages
 * [[amplet2|amplet2]]
 * [[amplet2-remote|amplet2-remote]]
 * [[amp-dns|amp-dns]]
