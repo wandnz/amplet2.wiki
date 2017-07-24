@@ -1,4 +1,4 @@
-The amplet2 client is currently packaged only for Debian Wheezy and Debian Jessie. Other Linux distributions will need to install from source.
+The amplet2 client is currently packaged only for Debian Wheezy, Jessie, Stretch, and Ubuntu 16.04 Xenial. Other Linux distributions will need to install from source.
 
 ## Install Local RabbitMQ Broker (optional)
 
@@ -21,14 +21,14 @@ Install `rabbitmq-server` on a Debian client using the [official instructions](h
     $ sudo apt-get install rabbitmq-server
 
 
-## Install Newer libcap (Debian Jessie)
+## Install Newer libcap (Debian Jessie only)
 
 The version of `libpcap` available in Debian Jessie has a bug that can break the `tcpping` test in some situations. You will need to install at least `libpcap0.8` >=1.7.4, which can be [downloaded](https://packages.debian.org/jessie-backports/libpcap0.8) as a `.deb` or using the `jessie-backports` [repository](http://backports.debian.org/Instructions/). This isn't an issue in `libpcap0.8` 1.3.0 on Debian Wheezy.
 
 
 ## Install amplet2 Client
 
-Install the amplet2 client itself from the official repositories. If you have a local RabbitMQ broker then you should use the `amplet2-client` package, otherwise you should install `amplet2-client-lite`.
+Install the amplet2 client itself from the official repositories. From version 0.8.0 the `amplet2-client` package supports operating both with and without a local RabbitMQ broker, removing the need for the old `amplet2-client-lite` package.
 
     $ echo "deb http://amp.wand.net.nz/debian/ `lsb_release -c -s` main" |
             sudo tee /etc/apt/sources.list.d/amplet2.list
