@@ -19,6 +19,7 @@ These options describe how the AMP client should behave. Most of them have sensi
     ipv6 = <string>
     packetdelay = <integer>
     nameservers = <string>
+    ssl = <ssl subsection>
     collector = <collector subsection>
     control = <control subsection>
     remotesched = <remote schedule subsection>
@@ -82,6 +83,12 @@ connected hosts. Some tests such as the throughput test will ignore this value.
 Override the default nameservers in `/etc/resolv.conf` and use these ones instead. A single address or a
 [libconfuse list](http://www.nongnu.org/confuse/tutorial-html/ar01s03.html) of addresses can be specified. If you give more than 3, only the first 3 valid addresses will be used.
 
+#### ssl
+* Type: [[ssl|Configuring-the-Amplet2-Client#ssl-options]] subsection
+* Required: no
+
+Locations of the various SSL files (certificates, keys etc) and how the client should proceed if it is missing configuration. See the [[ssl|Configuring-the-Amplet2-Client#ssl-options]] subsection for more information.
+
 #### collector
 * Type: [[collector|Configuring-the-Amplet2-Client#collector-options]] subsection
 * Required: yes
@@ -102,6 +109,72 @@ Information about how the control interface should be managed. See the [[control
 
 Information about how the fetching of schedule information from a remote server
 should be managed. See the [[remote schedule|Configuring-the-Amplet2-Client#remote-schedule-options]] subsection for more information.
+
+### SSL Options
+_(available since v0.8.0)_
+
+SSL settings used for reporting to the collector or communicating with other
+amplet2 clients to start remote test servers (e.g. throughput).
+cacert, cert and key don't need to be set (they will be automagically set)
+but the files are always required even if not doing SSL to the RabbitMQ
+server. Run an amppki server on the collector to have it act as a certificate
+authority and sign client certificates when the client first runs, unless you
+want to use your own CA and distribute certificates yourself.
+
+    ssl {
+        waitforcert = <boolean>
+        cacert = <string>
+        cert = <string>
+        key = <string>
+    }
+
+#### waitforcert
+* Type: boolean
+* Required: no
+* Default: `true`
+
+Should the AMP client wait to receive a signed certificate from the collector?
+If set to `false` and no certificate is available then the client
+will exit. Otherwise the public key will be sent to the collector and the client
+will wait for a signed certificate to be returned. See more information about
+the client [[SSL configuration|Amplet2-Client-SSL-Configuration]].
+
+#### cacert
+* Type: string
+* Required: no
+* Default: `/etc/amplet2/keys/<collector>.pem`
+
+The path of the SSL CA certificate for the central collector. This is used
+both when reporting results using an SSL connection and for establishing
+control connections with other clients. See more information about the client
+[[SSL configuration|Amplet2-Client-SSL-Configuration]].
+
+
+#### cert
+* Type: string
+* Required: no
+* Default: `/etc/amplet2/keys/<ampname>/<collector>.cert`
+
+
+The path of the SSL certificate for the AMP client. If the certificate is not
+specified and one has not already been fetched then the client will ask the
+collector to sign one and send it back. This is used
+both when reporting results using an SSL connection and for establishing
+control connections with other clients. See more information about the client
+[[SSL configuration|Amplet2-Client-SSL-Configuration]].
+
+
+#### key
+* Type: string
+* Required: no
+* Default: `/etc/amplet2/keys/<ampname>/key.pem`
+
+The path of the SSL private key for the AMP client. If the key is not specified
+and one has not already been generated then it will be created. This is used
+both when reporting results using an SSL connection and for establishing
+control connections with other clients. See more information about the client
+[[SSL configuration|Amplet2-Client-SSL-Configuration]].
+
 
 
 ### Collector Options
@@ -195,6 +268,7 @@ Should results be reported to the central collector using an SSL connection?
 
 
 #### cacert
+_(deprecated since v0.8.0)_
 * Type: string
 * Required: no
 * Default: `/etc/amplet2/keys/<collector>.pem`
@@ -206,6 +280,7 @@ control connections with other clients. See more information about the client
 
 
 #### cert
+_(deprecated since v0.8.0)_
 * Type: string
 * Required: no
 * Default: `/etc/amplet2/keys/<ampname>/<collector>.cert`
@@ -220,6 +295,7 @@ control connections with other clients. See more information about the client
 
 
 #### key
+_(deprecated since v0.8.0)_
 * Type: string
 * Required: no
 * Default: `/etc/amplet2/keys/<ampname>/key.pem`
@@ -232,6 +308,7 @@ control connections with other clients. See more information about the client
 
 
 #### waitforcert
+_(deprecated since v0.8.0)_
 * Type: boolean
 * Required: no
 * Default: `true`
