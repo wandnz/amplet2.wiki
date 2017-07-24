@@ -203,7 +203,7 @@ to the central collector.
 #### vialocal
 * Type: boolean
 * Required: no
-* Default: `true`
+* Default: `true` if RabbitMQ can be found locally, otherwise `false`
 
 Is there an intermediary RabbitMQ broker running on the local machine? If so
 then AMP will configure a [shovel](http://www.rabbitmq.com/shovel.html) to send results to
@@ -262,7 +262,7 @@ uses TCP port `5672` for non-SSL connections and TCP port
 #### ssl
 * Type: boolean
 * Required: no
-* Default: `false`
+* Default: `false` if port is 5672, otherwise `true`
 
 Should results be reported to the central collector using an SSL connection?
 
