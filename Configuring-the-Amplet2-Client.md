@@ -499,12 +499,16 @@ this). If not specified then no certificate will be presented.
     packetdelay = 1000
     interface   = eth0
     nameservers = { 203.0.113.53, 203.0.113.54 }
-    
+
+    # The client expects to generate its own key and for the collector to sign it,
+    # it will wait until the certificate is signed before continuing.    
+    ssl {
+        waitforcert = true
+    }
+
     # Collector is running on amp.example.org and expects SSL connections only.
     # Data is first reported to a RabbitMQ broker running on the localhost before
     # it is sent to the collector.
-    # The client expects to generate its own key and for the collector to sign it,
-    # it will wait until the certificate is signed before continuing.
     collector {
         vialocal    = true
         address     = amp.example.org
@@ -512,7 +516,6 @@ this). If not specified then no certificate will be presented.
         routingkey  = amp
         port        = 5671
         ssl         = true
-        waitforcert = true
     }
     
     # Control socket is enabled and listening on the default port
