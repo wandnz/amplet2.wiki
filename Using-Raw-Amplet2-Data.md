@@ -1,4 +1,4 @@
-The amplet2 data is intended to be stored using our `nntsc` tool and visualised using `amp-web`, but these are yet to be released. In the interim, or if you have special requirements and need to use your own software, you can read the data directly from a RabbitMQ queue on the collector.
+The amplet2 data is intended to be stored using the [nntsc](https://github.com/wanduow/nntsc) tool and visualised using [amp-web](https://github.com/wanduow/amp-web/), but if you have special requirements and need to use your own software you can read the data directly from a RabbitMQ queue on the collector.
 
 ## Install amplet2-server Package
 
