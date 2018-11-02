@@ -23,7 +23,7 @@ Install `rabbitmq-server` on a Debian client using the [official instructions](h
 
 ## Install amplet2 Client
 
-Install the amplet2 client itself from the official repositories. From version 0.8.0 the `amplet2-client` package supports operating both with and without a local RabbitMQ broker, removing the need for the old `amplet2-client-lite` package.
+Add the official AMP repositories and install the amplet2 client:
 
     $ echo "deb http://amp.wand.net.nz/debian/ `lsb_release -c -s` main" |
             sudo tee /etc/apt/sources.list.d/amplet2.list
