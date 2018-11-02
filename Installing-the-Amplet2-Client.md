@@ -1,4 +1,4 @@
-The amplet2 client is currently packaged only for Debian Wheezy, Jessie, Stretch, and Ubuntu 16.04 Xenial. Other Linux distributions will need to install from source.
+The amplet2 client is currently packaged only for Debian (Wheezy, Jessie, Stretch), and Ubuntu (16.04 Xenial, 18.04 Bionic). Other Linux distributions will need to install from source.
 
 ## Install Local RabbitMQ Broker (optional)
 
