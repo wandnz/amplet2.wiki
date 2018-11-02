@@ -21,11 +21,6 @@ Install `rabbitmq-server` on a Debian client using the [official instructions](h
     $ sudo apt-get install rabbitmq-server
 
 
-## Install Newer libcap (Debian Jessie only)
-
-The version of `libpcap` available in Debian Jessie has a bug that can break the `tcpping` test in some situations. You will need to install at least `libpcap0.8` >=1.7.4, which can be [downloaded](https://packages.debian.org/jessie-backports/libpcap0.8) as a `.deb` or using the `jessie-backports` [repository](http://backports.debian.org/Instructions/). This isn't an issue in `libpcap0.8` 1.3.0 on Debian Wheezy.
-
-
 ## Install amplet2 Client
 
 Install the amplet2 client itself from the official repositories. From version 0.8.0 the `amplet2-client` package supports operating both with and without a local RabbitMQ broker, removing the need for the old `amplet2-client-lite` package.
