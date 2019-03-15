@@ -4,19 +4,16 @@ The amplet2 client is currently packaged only for Debian (Jessie, Stretch), and 
 
 Using a local broker helps improve reliability when reporting results, and ensures that measurements are not lost if the central collector is unavailable or unreachable. Results are sent to a [RabbitMQ](http://www.rabbitmq.com/) broker running on the local machine where they are stored in a (RAM and disk backed) queue before attempting to send them to the central collector. Without the local broker the AMP client will discard results if it fails to contact the central collector.
 
-Your distribution may package erlang and the RabbitMQ server and you are free to use those, though depending on your distribution they are probably rather outdated. You are encouraged to use up to date versions from the official providers.
+Your distribution may package erlang and the RabbitMQ server and you are free to use those, though depending on your distribution they are probably rather outdated. You are encouraged to use up to date versions.
 
-On Debian you can install `erlang` using the [official instructions](https://www.erlang-solutions.com/resources/download.html):
+On Debian you can install `erlang` and `rabbitmq-server` using the [official RabbitMQ instructions (http://www.rabbitmq.com/install-debian.html). The default configuration should be fine for our purposes, though you may wish to review what ports the server is listening on externally.
 
-    $ wget https://packages.erlang-solutions.com/erlang-solutions_1.0_all.deb
-    $ sudo dpkg -i erlang-solutions_1.0_all.deb
-
-Install `rabbitmq-server` on a Debian client using the [official instructions](http://www.rabbitmq.com/install-debian.html). The default configuration should be fine for our purposes, though you may wish to review what ports the server is listening on externally.
-
-    $ echo "deb http://www.rabbitmq.com/debian/ testing main" |
-            sudo tee /etc/apt/sources.list.d/rabbitmq.list
-    $ wget -O- https://www.rabbitmq.com/rabbitmq-release-signing-key.asc |
-            sudo apt-key add -
+    $ wget -O - "https://github.com/rabbitmq/signing-keys/releases/download/2.0/rabbitmq-release-signing-key.asc" | sudo apt-key add -
+    $ sudo tee /etc/apt/sources.list.d/bintray.rabbitmq.list <<EOF
+    deb https://dl.bintray.com/rabbitmq-erlang/debian `lsb_release -s -c` erlang
+    deb https://dl.bintray.com/rabbitmq/debian `lsb_release -s -c` main
+    EOF      
+    $ sudo apt-get install apt-transport-https
     $ sudo apt-get update
     $ sudo apt-get install rabbitmq-server
 
