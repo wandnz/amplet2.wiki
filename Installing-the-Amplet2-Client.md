@@ -6,7 +6,7 @@ Using a local broker helps improve reliability when reporting results, and ensur
 
 Your distribution may package erlang and the RabbitMQ server and you are free to use those, though depending on your distribution they are probably rather outdated. You are encouraged to use up to date versions.
 
-On Debian you can install `erlang` and `rabbitmq-server` using the [official RabbitMQ instructions (http://www.rabbitmq.com/install-debian.html). The default configuration should be fine for our purposes, though you may wish to review what ports the server is listening on externally.
+On Debian you can install `erlang` and `rabbitmq-server` using the [official RabbitMQ instructions](http://www.rabbitmq.com/install-debian.html). The default configuration should be fine for our purposes, though you may wish to review what ports the server is listening on externally.
 
     $ wget -O - "https://github.com/rabbitmq/signing-keys/releases/download/2.0/rabbitmq-release-signing-key.asc" | sudo apt-key add -
     $ sudo tee /etc/apt/sources.list.d/bintray.rabbitmq.list <<EOF
