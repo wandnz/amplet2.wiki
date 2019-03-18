@@ -12,7 +12,7 @@ On Debian you can install `erlang` and `rabbitmq-server` using the [official Rab
     $ sudo tee /etc/apt/sources.list.d/bintray.rabbitmq.list <<EOF
     deb https://dl.bintray.com/rabbitmq-erlang/debian `lsb_release -s -c` erlang
     deb https://dl.bintray.com/rabbitmq/debian `lsb_release -s -c` main
-    EOF      
+    EOF
     $ sudo apt-get install apt-transport-https
     $ sudo apt-get update
     $ sudo apt-get install rabbitmq-server
