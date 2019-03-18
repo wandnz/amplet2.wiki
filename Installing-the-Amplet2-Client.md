@@ -22,9 +22,9 @@ On Debian you can install `erlang` and `rabbitmq-server` using the [official Rab
 
 Add the official AMP repositories and install the amplet2 client:
 
-    $ echo "deb http://amp.wand.net.nz/debian/ `lsb_release -c -s` main" |
-            sudo tee /etc/apt/sources.list.d/amplet2.list
-    $ wget -O- http://amp.wand.net.nz/debian/pubkey.gpg | sudo apt-key add -
+    $ wget -O- https://bintray.com/user/downloadSubjectPublicKey?username=wand | sudo apt-key add -
+    $ echo "deb https://dl.bintray.com/wand/amp `lsb_release -c -s` main" | sudo tee /etc/apt/sources.list.d/bintray.amplet2.list
+    $ sudo apt-get install apt-transport-https
     $ sudo apt-get update
     $ sudo apt-get install amplet2-client
 
