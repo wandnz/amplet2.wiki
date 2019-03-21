@@ -7,7 +7,7 @@ SYNOPSIS
 --------
 
 **amp-http** **\[-cdhkpvx\]** \[**-a** *user_agent*\] \[**-m** *max\_con*\] \[**-o** *max\_persistent_con*\]
-\[**-r** *max\_pipeline*\] \[**-s** *max\_con\_per\_server*\] \[**-S** *sslversion*\]
+\[**-P** *proxy*\] \[**-r** *max\_pipeline*\] \[**-s** *max\_con\_per\_server*\] \[**-S** *sslversion*\]
 \[**-z** *pipe\_size*\] \[**-I** *iface*\] \[**-4** *address*\]
 \[**-6** *address*\] \[**-Q** *codepoint*\] **-u** *url*
 
@@ -52,6 +52,13 @@ The default is 2.
 
 **-p, --pipeline**
 Enable pipelining. The default is disabled.
+
+**-P, --proxy** *`proxy`*
+Proxy server to use to access the given  URL. Passed  straight
+through to libcurl. Expected to be in the libcurl proxy string
+format: [protocol://][user:password@]proxyhost[:port]. See
+https://curl.haxx.se/libcurl/c/CURLOPT_PROXY.html for more
+information.
 
 **-Q, --dscp** *`codepoint`*
 IP differentiated services codepoint to set. This should be a string
