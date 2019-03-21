@@ -6,7 +6,7 @@ amp-http - AMP standalone HTTP fetch test
 SYNOPSIS
 --------
 
-**amp-http** **\[-cdhkpvx\]** \[**-m** *max\_con*\] \[**-o** *max\_persistent_con*\]
+**amp-http** **\[-cdhkpvx\]** \[**-a** *user_agent*\] \[**-m** *max\_con*\] \[**-o** *max\_persistent_con*\]
 \[**-r** *max\_pipeline*\] \[**-s** *max\_con\_per\_server*\] \[**-S** *sslversion*\]
 \[**-z** *pipe\_size*\] \[**-I** *iface*\] \[**-4** *address*\]
 \[**-6** *address*\] \[**-Q** *codepoint*\] **-u** *url*
@@ -22,6 +22,9 @@ objects from URLs that are constructed programatically.
 
 OPTIONS
 -------
+
+**-a, --user-agent** *`agent`*
+Specify User-Agent string. The default is "AMP HTTP test agent".
 
 **-c, --cached**
 Allow cached content.
