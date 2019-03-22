@@ -29,7 +29,7 @@ A sample schedule file is shipped with the client and installed in
 short [[example schedule|Writing-a-Test-Schedule#schedule-examples]] snippets at the end of this page.
 
 
-###Schedule File Format
+### Schedule File Format
 
     ---
     targets:
@@ -139,7 +139,7 @@ test expects) may or may not be enough to properly run the test. See the
 documentation for the specific test for more information.
 
 
-###Schedule Examples
+### Schedule Examples
 
 These target group definitions are used to help illustrate different points
 in the following YAML fragments:
