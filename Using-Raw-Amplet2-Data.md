@@ -2,11 +2,11 @@ The amplet2 data is intended to be stored using the [nntsc](https://github.com/w
 
 ## Install amplet2-server Package
 
-The amplet2-server package contains a python library that understands the protocol buffer message format used by each of the amplet2 tests, and can convert them into a python dictionary. Install the package on Debian using commands like the following:
+The amplet2-server package contains a python library that understands the protocol buffer message format used by each of the amplet2 tests, and can convert them into a python dictionary. Install the package on Debian/Ubuntu using commands like the following:
 
-    $ echo "deb http://amp.wand.net.nz/debian/ `lsb_release -c -s` main" |
-            sudo tee /etc/apt/sources.list.d/amplet2.list
-    $ wget -O- http://amp.wand.net.nz/debian/pubkey.gpg | sudo apt-key add -
+    $ wget -O- https://bintray.com/user/downloadSubjectPublicKey?username=wand | sudo apt-key add -
+    $ echo "deb https://dl.bintray.com/wand/amp `lsb_release -c -s` main" | sudo tee /etc/apt/sources.list.d/bintray.amplet2.list
+    $ sudo apt-get install apt-transport-https
     $ sudo apt-get update
     $ sudo apt-get install amplet2-server pika protobuf
 
