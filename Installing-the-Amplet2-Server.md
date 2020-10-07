@@ -30,3 +30,12 @@ Edit the locations of the various SSL files. If you're using ```amppki``` then t
 Restart it so the changes take effect:
 
     sudo /etc/init.d/rabbitmq-server restart
+
+## Connecting a Client
+
+[Install](https://github.com/wanduow/amplet2/wiki/Installing-the-Amplet2-Client) and [configure](https://github.com/wanduow/amplet2/wiki/Configuring-the-Amplet2-Client) an existing client to use the server FQDN as the collector, copy the server CA certificate (from ```/etc/amppki/cacert.pem``` on the server) to the client (to ```/etc/amplet2/keys/<FQDN>.pem``` on the client), and then start the client with ```sudo /etc/init.d/amplet2-client start```. When the client starts it will send a certificate signing request to the server and then try to fetched a signed certificate. Sign the request with the ampca program on the server:
+
+    sudo ampca list
+    sudo ampca sign <ampname>
+
+Alternatively, you can install a client from scratch (including installing all amplet2-client packages and dependencies, copying CA certificates, writing config files) by adding it via the server web interface and running the configuration script provided on its site page.
