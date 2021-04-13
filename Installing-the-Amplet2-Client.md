@@ -8,16 +8,6 @@ Your distribution may package erlang and the RabbitMQ server and you are free to
 
 On Debian you can install `erlang` and `rabbitmq-server` using the [official RabbitMQ instructions](http://www.rabbitmq.com/install-debian.html). The default configuration should be fine for our purposes, though you may wish to review what ports the server is listening on externally.
 
-    $ wget -O - "https://github.com/rabbitmq/signing-keys/releases/download/2.0/rabbitmq-release-signing-key.asc" | sudo apt-key add -
-    $ sudo tee /etc/apt/sources.list.d/bintray.rabbitmq.list <<EOF
-    deb https://dl.bintray.com/rabbitmq-erlang/debian `lsb_release -s -c` erlang
-    deb https://dl.bintray.com/rabbitmq/debian `lsb_release -s -c` main
-    EOF
-    $ sudo apt-get install apt-transport-https
-    $ sudo apt-get update
-    $ sudo apt-get install rabbitmq-server
-
-
 ## Install amplet2 Client
 
 ### Debian / Ubuntu
