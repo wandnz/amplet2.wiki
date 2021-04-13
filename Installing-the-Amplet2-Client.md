@@ -1,4 +1,4 @@
-The amplet2 client is currently packaged only for Debian (Jessie, Stretch), and Ubuntu (16.04 Xenial, 18.04 Bionic). Other Linux distributions will need to install from source.
+The amplet2 client is currently packaged for Debian (Jessie, Stretch, Buster), Ubuntu (16.04 Xenial, 18.04 Bionic, 20.04 Focal) and CentOS 7. These packages are hosted at https://cloudsmith.io/~wand/repos/amp/packages/. Other Linux distributions will need to install from source.
 
 ## Install Local RabbitMQ Broker (optional)
 
@@ -20,12 +20,24 @@ On Debian you can install `erlang` and `rabbitmq-server` using the [official Rab
 
 ## Install amplet2 Client
 
-Add the official AMP repositories and install the amplet2 client:
+### Debian / Ubuntu
 
-    $ wget -O- https://bintray.com/user/downloadSubjectPublicKey?username=wand | sudo apt-key add -
-    $ echo "deb https://dl.bintray.com/wand/amp `lsb_release -c -s` main" | sudo tee /etc/apt/sources.list.d/bintray.amplet2.list
-    $ sudo apt-get install apt-transport-https
-    $ sudo apt-get update
-    $ sudo apt-get install amplet2-client
+The quickest way to install the amplet2-client:
+
+    sudo apt-get install curl apt-transport-https gnupg
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/amp/setup.deb.sh' | sudo -E bash
+    sudo apt-get install amplet2-client
+
+Or see https://cloudsmith.io/~wand/repos/amp/setup/#formats-deb for other ways to add the repository.
+
+### CentOS 7
+
+    sudo yum -y install curl
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/amp/setup.rpm.sh' | sudo -E bash
+    sudo yum install amplet2-client
+
+Or see https://cloudsmith.io/~wand/repos/amp/setup/#formats-rpm for other ways to add the repository.
+
+## Next Steps
 
 The client will need [SSL certificates](https://github.com/wanduow/amplet2/wiki/Amplet2-Client-SSL-Configuration) and [configuration](https://github.com/wanduow/amplet2/wiki/Configuring-the-Amplet2-Client) before it will run. It also has no [tests scheduled](https://github.com/wanduow/amplet2/wiki/Writing-a-Test-Schedule) to be performed.
