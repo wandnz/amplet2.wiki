@@ -1,15 +1,12 @@
-The amplet2 server components are packaged for Debian (Jessie, Stretch, Buster) and Ubuntu (16.04 Xenial, 18.04 Bionic). Other Linux distributions will need to install from source.
+The amplet2 server components are packaged for Debian (Jessie, Stretch, Buster) and Ubuntu (16.04 Xenial, 18.04 Bionic, 20.04 focal). Other Linux distributions will need to install from source.
 
 ## Install Packages
 
 Add the official AMP repositories and install the amplet2 server packages:
 
-    wget -O- https://bintray.com/user/downloadSubjectPublicKey?username=wand | sudo apt-key add -
-    echo "deb https://dl.bintray.com/wand/amp `lsb_release -c -s` main" | sudo tee /etc/apt/sources.list.d/bintray.amplet2.list
-    sudo apt-get install apt-transport-https
-    sudo apt-get update
-
-    apt-get install nntsc ampy amp-web amppki
+    sudo apt-get install curl apt-transport-https gnupg
+    curl -1sLf 'https://dl.cloudsmith.io/public/wand/amp/setup.deb.sh' | sudo -E bash
+    apt-get install amplet2-server nntsc ampy amp-web amppki
 
 While installing ```ampy``` you will be prompted to create an administrator account which will have full access to data, test schedules and user account management. This account will be able to login through the web interface, unless manually removed from the database after creating your other user accounts.
 
