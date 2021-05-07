@@ -41,7 +41,7 @@ The following python code can be used as an example on how to read data from the
     
         # ignore any messages for tests we don't have a module for
         if test not in amp_modules:
-            print "unknown test: '%s'" % properties.headers["x-amp-test-type"]
+            print("unknown test: '%s'" % properties.headers["x-amp-test-type"])
             channel.basic_ack(method.delivery_tag)
             return
 
@@ -51,14 +51,14 @@ The following python code can be used as an example on how to read data from the
             data = amp_modules[test].get_data(body)
         except DecodeError as e:
             # Protocol buffer decoding failed for some reason
-            print "Failed to decode result from %s for %s test: %s" % (
-                        properties.user_id, test, e)
+            print("Failed to decode result from %s for %s test: %s" % (
+                        properties.user_id, test, e))
             data = None
     
         # TODO do something useful with the data
         if data:
-            print properties.timestamp, properties.user_id, test
-            print data
+            print(properties.timestamp, properties.user_id, test)
+            print(data)
     
         # acknowledge message
         channel.basic_ack(method.delivery_tag)
